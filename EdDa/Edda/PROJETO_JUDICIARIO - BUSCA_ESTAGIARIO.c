@@ -464,7 +464,7 @@ void cadastrarAdvogado(){
     fclose(arq); // fecha o arquivo
 }
 
-//Consultar advogados
+//Consultar advogados <-- Gustavo
 void consultarAdvogados(){
 
     arq = fopen(ARQADV, "r");
@@ -495,7 +495,7 @@ void consultarAdvogados(){
             system("cls");
             printf("Digite a OAB para pesquisa: ");
             scanf("%i", &buscaOab);
-            buscarOab(buscaOab);
+            buscarOab(buscaOab); // procura oab do adv
         }
 
         if(opc == 2){
@@ -520,7 +520,7 @@ void consultarAdvogados(){
     }
 }
 
-// Buscar OAB
+// Buscar OAB <-- Gustavo
 void buscarOab(int oab){
 
     arq = fopen(ARQADV, "r");
@@ -529,7 +529,7 @@ void buscarOab(int oab){
 
     int controle = -1;
 
-    while(!feof(arq) && controle == -1){
+    while(!feof(arq) && controle == -1){ // enquanto o arquivo nao estiver vazio e o controle continuar em -1, mostre os dados
         fread(&adv, sizeof(adv), 1, arq);
         if(!feof(arq) && oab == adv.oab){
             printf("\n------------- ADVOGADO CADASTRADO --------------");
@@ -540,7 +540,7 @@ void buscarOab(int oab){
         }
     }
 
-    if(controle == -1)
+    if(controle == -1) // caso o controle ainda seja -1, mas nao exista no arquivo, mostre que não foi encontrado 
         printf("\nOAB [%i] informada nao consta nos registros!\n\n", oab);
     
     fclose(arq);
@@ -568,7 +568,7 @@ int verificarOab(int oab){
     return controle;
 }
 
-// Adicionar disponibilidade de advogados
+// Adicionar disponibilidade de advogados <-- Gustavo
 void adicionarDisponibilidade(){
 
     DISPOADV dAdv;
